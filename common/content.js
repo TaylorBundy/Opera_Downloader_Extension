@@ -55,6 +55,8 @@ if (!window.listenerProcesarUrl) {
       mensaje = "desde manyvids";
     } else if (src.includes("fapello.com")) {
       mensaje = "desde fapello";
+    } else if (src.includes("xfree.com")) {
+      mensaje = "desde xfree";
     }
     console.log(mensaje);
   };
@@ -384,6 +386,14 @@ if (!window.listenerProcesarUrl) {
     return;
   } else if (/viralxxxporn\.com\/es\/video/.test(url)) {
     host = "viralxxxporn";
+    window.procesarUrl = (urlre) => {
+      enlace = urlre;
+      nombre = nombreRecibido;
+      CallChrome(host, enlace, nombre);
+    };
+    return;
+  } else if (/xfree\.com\/video/.test(url)) {
+    host = "xfree";
     window.procesarUrl = (urlre) => {
       enlace = urlre;
       nombre = nombreRecibido;

@@ -1352,11 +1352,12 @@ function crearBotonFlotante(contenedor, urlImg, retrasos) {
       })();
     } else if (fullUrl.includes("twpornstars.com/p")) {
       (async () => {
-        nombreFinal = urlImg
-          .split("/")
-          .pop()
-          .replace(".mp4", "")
-          .replace(/\?tag=\d+$/, "");
+        nombreFinal = fullUrl.split("/")[4];
+        //nombreFinal = urlImg
+          //.split("/")
+          //.pop()
+          //.replace(".mp4", "")
+          //.replace(/\?tag=\d+$/, "");
         idDelBoton = boton.id;
         //const nombrew = urlImagen.match(/\/([^\/]+)\.mp4/i)?.[1];
         await descargarVideo(enlace, `${nombreFinal}.mp4`);
@@ -1866,11 +1867,17 @@ function crearBotonFlotantePorImagen(contenedor) {
       e.currentTarget.remove();
       if (fullUrl.includes("twpornstars.com")) {
         (async () => {
+          nombreFinal = urlImagen
+          .split("/")
+          .pop()
+          .replace(".mp4", "")
+          .replace(/\?tag=\d+$/, "");
           enlace = await ObtenemosLinkTwpornstar(urlImagen);
-          chrome.runtime.sendMessage({
-            action: "inject_main_script",
-            url: enlace,
-          });
+          await descargarVideo(enlace, `${nombreFinal}.mp4`);
+          //chrome.runtime.sendMessage({
+            //action: "inject_main_script",
+            //url: enlace,
+          //});
         })();
       } else if (fullUrl.includes(`pornpics.com/es/galleries`)) {
         (async () => {

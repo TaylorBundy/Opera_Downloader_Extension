@@ -504,7 +504,7 @@ if (domain.includes("pornhub")) {
   domain.includes("pornpics") ||
   domain.includes("xfree")
 ) {
-  tiempo = 2000;
+  tiempo = 1000;
   if (domain.includes("twpornstars")) {
     if (domain.includes("twpornstars") && !fullUrl.includes("/videos")) {
       selector = document.querySelector(
@@ -518,7 +518,7 @@ if (domain.includes("pornhub")) {
       tiempo = 1000;
       resolverTiempo(tiempo);
     } else if (intentos < 3) {
-      tiempo = 2000;
+      tiempo = 1000;
       resolverTiempo(tiempo);
       intentos += 1;
     }
