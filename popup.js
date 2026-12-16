@@ -229,6 +229,7 @@ const DOMAIN_RULES1 = {
         "/video",
         "/view_video",
         "/gif",
+        "/photo",
       ],
       result: true,
     },
@@ -244,6 +245,10 @@ const DOMAIN_RULES1 = {
   "x.com": [
     { include: ["/status", "/gif"], result: true },
     { include: ["x.com", "home"], exclude: ["status", "gif"], result: false },
+  ],
+  "xfree.com": [
+    { include: ["/video"], result: true },
+    { include: ["xfree.com"], exclude: ["status", "gif"], result: false },
   ],
   "fapello.com": [
     { include: [`/${idFoto1}`, `/${userId1}_0${idFoto1}`], result: true },
@@ -375,7 +380,7 @@ if (muestra === false) {
           mensaje = `'✨ Extensión "Descarga_Multi_Sitio" activa en: (${domain})<br>listo para descargar: (${host}).<br>Si no aparece el boton de descarga, presione: "Ctrl+Shift+V".!'`;
           mensaje2 = `Boton cargado.!'`;
         }
-      } else if (domain.includes("pornpics")) {
+      } else if (domain.includes("pornpics") || domain.includes("xfree")) {
         //if (estadoGene) {
           segundos = 2000;
           texto.innerHTML = `'✨ Extensión "Descarga_Multi_Sitio" activa en:<br>lista para descargar (${domain}).<br>Si no aparece el boton de descarga, presione: "Ctrl+Shift+V".!'`;
@@ -398,6 +403,7 @@ if (muestra === false) {
           mensaje2 = `Boton cargado.!'`;
         }
       } else if (domain.includes("pornhub")) {
+        img.src = logo2;
         img.style.height = "90%";
         img.style.padding = "5px";
         if (estadoGene) {
