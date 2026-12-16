@@ -131,6 +131,7 @@ const DOMAINS = [
   "xdownloader.io",
   "porn4fans.com",
   "viralxxxporn.com",
+  "xfree.com",
 ];
 
 // // Reglas dinámicas para cada dominio
@@ -156,7 +157,8 @@ const DOMAINS = [
 
 if (domain.includes("pornhub")) {
   //logo = document.querySelector("#headerContainer > div:nth-child(1) > div > div > a > img").src;
-  logo = "https://ei.phncdn.com/pics/logos/10211.png?cache=2025091603";
+  logo2 = "https://ei.phncdn.com/pics/logos/10211.png?cache=2025091603";
+  logo = "https://ei.phncdn.com/www-static/favicon.ico?cache=2026110905";
   logo1 =
     "https://ei.phncdn.com/www-static/images/pornhub_logo_straight.svg?cache=2025092305";
   userId = fullUrl.split("/")[4];
@@ -170,6 +172,9 @@ if (domain.includes("pornhub")) {
   todos2 = document.querySelectorAll(
     "body > div.wrapper > div.container > div.nf-videos > div > div.gifsWrapper.hideLastItemLarge > ul > li.gifVideoBlock",
   );
+  backgroundColor = `#000000ba`;
+} else if (domain.includes("xfree.com")) {
+  logo = "https://static.xfree.com/f2b4b6843c32192e0cc14c4a869c2020.svg";
   backgroundColor = `#000000ba`;
 } else if (domain.includes("redgifs")) {
   //logo = document.querySelector("#root > div > div.topNav > a > img").src;

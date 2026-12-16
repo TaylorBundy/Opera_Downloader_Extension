@@ -499,7 +499,11 @@ if (domain.includes("pornhub")) {
       tiempo = 500;
     }
   }, 500);
-} else if (domain.includes("twpornstars") || domain.includes("pornpics")) {
+} else if (
+  domain.includes("twpornstars") ||
+  domain.includes("pornpics") ||
+  domain.includes("xfree")
+) {
   tiempo = 2000;
   if (domain.includes("twpornstars")) {
     if (domain.includes("twpornstars") && !fullUrl.includes("/videos")) {
@@ -519,6 +523,8 @@ if (domain.includes("pornhub")) {
       intentos += 1;
     }
   } else if (domain.includes("pornpics")) {
+    tiempo = 1000;
+  } else if (domain.includes("xfree")) {
     tiempo = 1000;
   }
 } else if (domain.includes("fapello")) {
@@ -948,6 +954,13 @@ async function BuscaContenedores() {
         selector =
           "#hd-leftColVideoPage > div.topSectionGrid > div.videoWrapModelInfo.original > div.video-wrapper.modelInfo > div";
         enlace = fullUrl;
+      } else if (fullUrl.includes("pornhub.com/photo")) {
+        console.log("estamos en view_video");
+        selector = "#photoImageSection > div.centerImage";
+        const enlaceeeee = document.querySelector(
+          "#photoImageSection > div.centerImage > a > img",
+        );
+        enlace = enlaceeeee.src;
       } else if (fullUrl.includes("pornhub.com/gifs/")) {
         //console.log(todos2);
         //const todos = document.querySelectorAll("#profileContent > div > section > div > div.profileVids > div.gifsWrapperProfile > ul > li");
@@ -983,6 +996,13 @@ async function BuscaContenedores() {
       } else {
         return;
       }
+    } else if (fullUrl.includes("xfree.com/video")) {
+      selector = "#feeditem-0";
+      const elUrl = document.querySelector(
+        "#feeditem-0 > div.videoplayer.visible > span > video",
+      ).src;
+      enlace = elUrl.replace("full-d", "full");
+      //crearBotonFlotante(selector, enlace);
     } else if (domain.includes("redgifs")) {
       if (fullUrl.includes("redgifs.com/niches")) {
         const conSrc = [
@@ -1137,7 +1157,8 @@ async function BuscaContenedores() {
         return;
       } else if (
         fullUrl.includes("twpornstars.com") &&
-        !fullUrl.includes("/videos")
+        !fullUrl.includes("/videos") &&
+        !fullUrl.includes("/p")
       ) {
         //selector = document.querySelector("div.content-wrapper > a > img");
         selector = "div.content-wrapper";
@@ -1146,7 +1167,7 @@ async function BuscaContenedores() {
         //enlace = selector.src;
         console.log(enlace);
         //crearBotonFlotante(selector, enlace);
-      } else {
+      } else if (fullUrl.includes("twpornstars.com/p")) {
         //selector = "#video_tag";
         selector = "#video_tag";
         enlace = document.querySelector(`${selector} > video > source`).src;
@@ -1270,7 +1291,10 @@ async function BuscaContenedores() {
         //crearBotonFlotantePorImagen(todos);
         return;
       }
-    } else if (fullUrl.includes("pornpics") && !fullUrl.includes("pornpics.com/es/galleries")) {
+    } else if (
+      fullUrl.includes("pornpics") &&
+      !fullUrl.includes("pornpics.com/es/galleries")
+    ) {
       cantidadInicial = 1;
       //selector = "body";
       //enlace = fullUrl;
