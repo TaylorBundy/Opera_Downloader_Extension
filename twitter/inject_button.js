@@ -28,6 +28,7 @@ function esperarElemento(selector, callback) {
 }
 
 function crearBotonFlotante(contenedor, mensaje, enlaces) {
+    console.log(contenedor);
   if (document.getElementById("mi-boton-flotante")) return;
 
   const boton = document.createElement("button");
@@ -150,23 +151,18 @@ function crearBotonFlotante(contenedor, mensaje, enlaces) {
         }
       })();
     }
-    (async () => {
-      await navigator.clipboard.writeText(enlaces);
-      nombrew = enlaces
-        .split("/")
-        .pop()
-        .replace(/\?tag=\d+$/, "");
-      //const ids = enlaces.substring(url.lastIndexOf("/") + 1);
-      //console.log(nombrew);
-      //console.log(ids);
-      await descargarVideo(enlaces, nombrew);
-      //abrir_xdownloader
-      //chrome.runtime.sendMessage({ action: "inject_main_script-twitter", url: window.location.href });
-      chrome.runtime.sendMessage({
-        action: "inject_main_script-twitter",
-        url: enlaces,
-      });
-    })();
+    //(async () => {
+      //await navigator.clipboard.writeText(enlaces);
+      //nombrew = enlaces
+        //.split("/")
+        //.pop()
+        //.replace(/\?tag=\d+$/, "");
+      //await descargarVideo(enlaces, nombrew);
+      //chrome.runtime.sendMessage({
+        //action: "inject_main_script-twitter",
+        //url: enlaces,
+      //});
+    //})();
     boton.remove();
   };
   boton.appendChild(texto);
@@ -248,10 +244,11 @@ function iniciarExtension() {
       } else if (esParametroMedia) {
         urls = [
           ...document.querySelectorAll(
-            'li > div > div > div > a[href*="video"]',
+            'li > div > div > div > div > a[href*="video"]',
           ),
         ]
-          .map((a) => a.closest("li"))
+          //.map((a) => a.closest("li"))'div[role="dialog"]'
+          .map((a) => a.closest('div[role="listitem"]'))
           .filter(Boolean);
       }
       // if (fullUrl.includes(`${userId}/media`)) {
@@ -288,7 +285,7 @@ function iniciarExtension() {
 
       //console.log(enlaces);
       //selector = "li > div > div > div > a";
-      //console.log(selector);
+      console.log([...urls]);
       crearBotonFlotantePorImagen([...urls]);
     } else if (fullUrl.includes("status")) {
       //console.log(fullUrl);
@@ -507,7 +504,7 @@ function iniciarObservers2() {
   let urls;
   if (fullUrl.includes("media")) {
     urls = [
-      ...document.querySelectorAll('li > div > div > div > a[href*="video"]'),
+      ...document.querySelectorAll('li > div > div > div > div > a[href*="video"]'),
     ].map((a) => a.closest("li"));
   } else if (fullUrl.includes(`${userId}/media`)) {
     urls = [...document.querySelectorAll("article")];
@@ -542,7 +539,7 @@ function iniciarObservers() {
     //if (partes.includes("media")) {
     // Otras vistas que incluyan /media
     urls = [
-      ...document.querySelectorAll('li > div > div > div > a[href*="video"]'),
+      ...document.querySelectorAll('li > div > div > div > div > a[href*="video"]'),
     ]
       .map((a) => a.closest("li"))
       .filter(Boolean);
