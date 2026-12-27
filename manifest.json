@@ -25,13 +25,9 @@
       "js": ["./common/funciones.js"]
     },
     {
-      "matches": ["*://*.redditp.com/*", "*://*.xfree.com/*", "*://*.porn4fans.com/*", "*://*.viralxxxporn.com/*", "*://*.onlyfans.com/*","*://*.youtube.com/*", "*://*.loyalfans.com/*", "*://*.x.com/*", "*://*.fansly.com/*", "*://*.redgifs.com/*", "*://*.pornhub.com/*", "*://*.twpornstars.com/*", "*://*.manyvids.com/Video/*", "*://*.fapello.com/*", "*://*.pornpics.com/*"],
-      "js": ["./common/estadoExtension.js", "./common/variables_globales.js","./common/funciones.js"],
-      "run_at": "document_idle"
-    },
-    {
-      "matches": ["*://*.redditp.com/*","*://*.x.com/*", "*://*.xfree.com/*", "*://*.loyalfans.com/*", "*://*.redgifs.com/*", "*://*.pornhub.com/*", "*://*.twpornstars.com/*", "*://*.manyvids.com/Video/*", "*://*.fapello.com/*", "*://*.pornpics.com/*"],
-      "js": ["./common/estadoExtension.js"],
+      "matches": ["*://*.redditp.com/*", "*://*.xfree.com/*", "*://*.porn4fans.com/*", "*://*.viralxxxporn.com/*", "*://*.onlyfans.com/*","*://*.youtube.com/*", "*://*.loyalfans.com/*", "*://*.x.com/*",
+       "*://*.fansly.com/*", "*://*.redgifs.com/*", "*://*.pornhub.com/*", "*://*.twpornstars.com/*", "*://*.manyvids.com/Video/*", "*://*.fapello.com/*", "*://*.pornpics.com/*"],
+      "js": ["./common/estadoExtension.js", "./common/variables_globales.js"],
       "run_at": "document_idle"
     },
     {
@@ -41,17 +37,23 @@
     },
     {
       "matches": ["*://*.fansly.com/*"],
-      "js": ["./common/funciones.js", "./fansly/popup.js", "./fansly/inject_button.js"],
+      "js": ["./fansly/popup.js", "./fansly/inject_button.js"],
       "run_at": "document_idle"
     },
     {
+      "matches": ["*://*.fansly.com/*"],
+      "js": ["./fansly/intercepter.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
       "matches": ["*://*.x.com/*"],
-      "js": ["./twitter/popup.js"],
+      "js": ["./twitter/detector-popup.js"],
       "run_at": "document_idle"
     },
     {
       "matches": ["*://*.youtube.com/*"],
-      "js": ["./common/estadoExtension.js", "./common/funciones.js", "popup.js"],
+      "js": ["popup.js"],
       "run_at": "document_idle"
     },
     {
@@ -66,7 +68,7 @@
       },
       "description": "Activar la extensión"
     },
-    "toggle_extension": {
+    "toggleExtension": {
       "suggested_key": {
         "default": "Ctrl+Shift+V"
       },
@@ -88,6 +90,7 @@
   "web_accessible_resources": [
     {
       "resources": [
+
         "icons/download16.png",
         "icons/logo_redgifs.avif",
         "icons/save.avif",

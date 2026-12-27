@@ -184,7 +184,7 @@ if (/fapello\.com/.test(fullUrl)) {
   host = GetHosts(fullUrl);
 } else if (/onlyfans\.com/.test(fullUrl)) {
   host = GetHosts(fullUrl);
-  retraso = 7000;
+  retraso = 5500;
 } else if (/manyvids\.com/.test(fullUrl)) {
   host = GetHosts(fullUrl);
 } else if (/youtube\.com/.test(fullUrl)) {
@@ -328,6 +328,7 @@ if (muestra === false) {
     // URL específica donde querés retrasar la aparición
     //URL_ESPECIFICA = "https://www.pornhub.com/model/scarlet-benz/gifs";
     const RETRASO_MS = retraso; // 3 segundos
+    if (fullUrl.includes("youtube")) return;
 
     const crearPopup = () => {
       const popup = document.createElement("div");
@@ -466,7 +467,7 @@ if (muestra === false) {
         mensaje = `'✨ Extensión "Descarga_Multi_Sitio" activa en: (${domain})<br>listo para descargar: (${host}).<br>Si no aparece el boton de descarga, presione: "Ctrl+Shift+H".!'`;
         mensaje2 = `Boton cargado.!'`;
       } else if (domain.includes("onlyfans")) {
-        segundos = 7000;
+        segundos = 5500;
         img.style.padding = "0";
         texto.innerHTML = `'✨ Extensión "Descarga_Multi_Sitio" activa en: (${domain})<br>listo para descargar: (${host}).<br>Si no aparece el boton de descarga, presione: "Ctrl+Shift+H".!<br>Tiempo estimado para cargar boton: ${segundos / 1000} segundos.<br>Tiempo restante: ${segundos / 1000} segundos.'`;
         mensaje = `'✨ Extensión "Descarga_Multi_Sitio" activa en: (${domain})<br>listo para descargar: (${host}).<br>Si no aparece el boton de descarga, presione: "Ctrl+Shift+H".!'`;
