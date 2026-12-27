@@ -1,5 +1,19 @@
 (() => {
     // Funcion para descargar archivos
+    let fanslyClientTs = null;
+    
+    window.addEventListener("message", (event) => {
+    if (event.source !== window) return;
+
+    if (
+        event.data?.source === "FANSLY_EXTENSION" &&
+        event.data?.type === "CLIENT_TS"
+    ) {
+        fanslyClientTs = event.data.value;
+
+        console.log("Fansly timestamp actualizado:", fanslyClientTs);
+    }
+});
 
     const CallChrome = (host, urlssss, nombre) => {
       //const descargarArchivo = (urlssss, nombre) => {
@@ -371,7 +385,7 @@
         }
     }    
 
-    function crearModal() {
+    function crearModal(numeroRegistros) {
         injectEstilosModal();
 
         if (document.getElementById("mi-modal-extension")) return;
@@ -387,7 +401,7 @@
         header.style.color = "blue";
         //header.innerHTML = `<h2>📋 Resultados obtenidos ${idpostt}${value.id}</h2>`;
         //header.innerHTML = `<img src=${logo1}`;
-        header.innerHTML = `<img src=${logo1} style="width:10%; position:absolute; right:50px" <h2>📋 Resultados obtenidos de: ${fullUrl}</h2>`;
+        header.innerHTML = `<img src=${logo1} style="width:10%; position:absolute; right:50px"> <div style="display:flex; flex-direction:column"> <h2>📋 Resultados obtenidos de: ${fullUrl}</h2><span>Cantidad de registros: ${numeroRegistros}</span></div>`;
         
         const cerrar = document.createElement("button");
         cerrar.className = "cerrar";
@@ -437,8 +451,8 @@
     }
     document.addEventListener("keydown", escHandler);
 
-    function mostrarModal(allTodos) {
-        const tbody = crearModal();
+    function mostrarModal(allTodos, numeroRegistros) {
+        const tbody = crearModal(numeroRegistros);
         if (!tbody) return; 
         tbody.innerHTML = "";
         document.getElementById("mi-modal-extension").classList.add("visible");
@@ -450,19 +464,36 @@
             const urlCorta = value.mediaUrl.length > 50 ? value.mediaUrl.slice(0, 100) + "..." : value.mediaUrl;
             const contentCorto = value.content.length > 50 ? value.content.slice(0, 100) + "..." : value.content;
             const fila = document.createElement("tr");
+            const filas = document.querySelectorAll("tr");
+            if (filas.length > 0) {
+		    filas.forEach((tr, i) => {
+		        tr.classList.remove("fila-impar", "fila-par");
+		
+		        if (i % 2 === 0) {
+		            tr.classList.add("fila-impar");
+		        } else {
+		            tr.classList.add("fila-par");
+		        }
+		    });
+		}
+	fila.classList.add(
+	    filas.length % 2 === 0 ? "fila-impar" : "fila-par"
+	);
             //fila.style.backgroundColor = "#16161aa6";
-            var filas = document.getElementsByTagName("tr");
-            if (filas.length > 1) {                            
-                for (var i = 0; i < filas.length; i++) {
-                    if (i % 2 === 0) { // Si la fila es par (según el índice)
-                        filas[i].classList.add("fila-impar");
-                    } else{
-                        filas[i].classList.add("fila-par");                
-                    }
-                }
-            } else {
-                fila.classList.add("fila-impar");
-            }
+            //var filas = document.getElementsByTagName("tr");
+            console.log(filas.length);
+            //if (filas.length > 1) {                            
+                //for (var i = 0; i < filas.length; i++) {
+                    //if (i % 2 === 0) { // Si la fila es par (según el índice)
+                        //filas[i].classList.add("fila-impar");
+                    //} else{
+                        //filas[i].classList.add("fila-par");                
+                    //}
+                //}
+            //} else {
+                //fila.classList.add("fila-impar");
+            //}
+            
             //const idpostt = "https://fansly.com/post/";
 
             // fila.innerHTML = `
@@ -487,17 +518,17 @@
             // ---------- Miniatura ----------
             const tdImg = document.createElement("td");
             tdImg.style.width = "10%";
-            tdImg.title = `Click para ver la imagen: ${value.miniaturas}`;
+            tdImg.title = `Click para ver la imagen: ${value.miniaturas2}`;
 
             const img = document.createElement("img");
-            img.src = value.miniaturas;
+            img.src = value.miniaturas2;
             img.style.cssText = "width:100%;height:100%;position:relative;border-radius:8px;cursor:pointer";
             //img.addEventListener("click", () => descargarArchivo(value.miniaturas, value.id));
             img.addEventListener("click", () => CallChrome('fansly', value.mediaUrl, value.id));
 
             const linkImg = document.createElement("a");
             linkImg.style.display = "block";
-            linkImg.href = value.miniaturas;
+            linkImg.href = value.miniaturas2;
             linkImg.target = "_blank";
             linkImg.appendChild(img);
 
@@ -645,18 +676,20 @@
         if (fullUrl.includes("fansly.com/post")) {
             //console.log(fullUrl);
             CantId = "1";
-            url = `https://apiv3.fansly.com/api/v1/post?ids=${ppID}&ngsw-bypass=true`;
+            //url = `https://apiv3.fansly.com/api/v1/post?ids=${ppID}&ngsw-bypass=true`;
         } else if (fullUrl.includes("/media")) {
           //(async () => {
             const datos= await GetUserId(nombre);
             //console.log(datos);
+            //console.log(ppID);
             userid = datos.response[0]?.id;
-            locationid = datos.response[0]?.walls?.[datos.response[0].walls.length - 1]?.id;
+            locationid = ppID;//datos.response[0]?.walls[1].id;//datos.response[0]?.walls?.[datos.response[0].walls.length - 1]?.id || "698600528426311682";
             
           //})();
             CantId = prompt("Ingrese el número de IDs que desea buscar.!");
             //url = `https://apiv3.fansly.com/api/v1/mediaoffers/location?locationId=785332964610285568&locationType=1002&accountId=707377415302684673&mediaType=&before=&after=${after}=0&limit=${CantId}&offset=0&ngsw-bypass=true`;
-            url = `https://apiv3.fansly.com/api/v1/mediaoffers/location?locationId=${locationid}&locationType=1002&accountId=${userid}&mediaType=&before=&after=${after}&limit=${CantId}&offset=0&ngsw-bypass=true`;
+            //url = `https://apiv3.fansly.com/api/v1/mediaoffers/location?locationId=${locationid}&locationType=1002&accountId=${userid}&mediaType=&before=&after=${after}&limit=${CantId}&offset=0&ngsw-bypass=true`;
+            //https://apiv3.fansly.com/api/v1/mediaoffers/location?locationId=698600528426311682&locationType=1002&accountId=534189222257500160&mediaType=&before=901286084506316800&after=0&limit=30&offset=0&ngsw-bypass=true
             extensionElegida = prompt("Ingrese la extensión que desea filtrar (jpg, jpeg, png, mp4):");
         }
         //url = url;
@@ -673,15 +706,23 @@
     
         const headers = {
         "accept": "application/json, text/plain, */*",
-        "authorization": "ODIxMzI0MDg1NTU1Mzc2MTI4OjE6MjphMTliYTkwNzM3YjAzMWI4NDMwMmQ0ODE0MzMxYzk",
-        "fansly-client-check": "1eee9393a262d1",
-        "fansly-client-id": "741332220559499264",
-        "fansly-client-ts": "1758071671458",
-        "fansly-session-id": "741332362213732352",
-        "cookie": `f-v-d=1768236032614; f-d=897127406660251648; fansly-d=897127406660251648; f-v-v=0.47.39; f-s-c=OTAwNzIyMDE4NDgyMTUxNDI2OjE6MTo0NTlhYTEwNDE0MjYyYjU5NjZjZmRjYWExNTExMWE; intercom-device-id-g2ytx5gg=91e45d38-e994-4e82-b991-74f6314951d6; intercom-session-g2ytx5gg=ckxBektXdm4vZ0Z6U3dsQjVaN0w2dVRWWWpaQVFnU2dGcFFBQmJFL2EzVVZiclFRVDljcjFoRC9VQkkvSDVHbm52SU1rTE9BTnZsSzdwdE9RUHBNaGpsZHhlVUp4QlBPcnFEWFdnNHo1WTgwRjFQdVdQMy9oMGpNQkw1VlVyYzg5WGtRcVIzU2hsWXFRcjl1UWt3Yk9VOC9CV01qU2FCeWtJOXBqVjh3Tzg1MEF4VnovTlZYaVN4c29xci82MjVqY1NTR1N4eVZKWjB0eUNpWUFIVG0vQT09LS1DOXdqcGgyRUhuUzh5dzc1N3lZZjhnPT0=--4390a3922902db08ac5edd6c7fb2bbc3de7feb9f; fansly-ts-info={"tso":-2482,"sts":1778306606871,"cts":1778306609353}`,
+        "authorization": "OTkyNzI4ODk4ODE2OTc0ODQ4OjE6Mjo1MTkxNDBiYzk2NWE5ZjlhMGY4ZDFmOWU5YTAxYzI",
+        "fansly-client-check": "15dc214f715c0",
+        "fansly-client-id": "992728608793448448",
+        "fansly-client-ts": `${fanslyClientTs}`,
+        "fansly-session-id": "992728898816974848",
+        "cookie": "f-v-v=0.48.33; f-v-d=1768236032614; f-d=992728608793448448; fansly-d=992728608793448448; ly-a=5b4664b8-566e-4eef-bd24-4c9291fecf27; f-s-c=OTkyNzI4ODk4ODE2OTc0ODQ4OjE6MToxYmIzNTc3MWE5YmQ4YmQ3YmJmYzAwOGM3MTY0MzI; intercom-device-id-g2ytx5gg=10a6516b-8dfd-4ffe-85fb-0fd93d855086; fansly-ts-info={\"tso\":-8125,\"sts\":1798179531516,\"cts\":1798179539641}; aws-waf-token=2f6830fd-94a3-42ac-9f65-c4b9783b6d75:EAoAve5qIHxSEwAA:VUiTxSq96aNRR+tg0uf/KLEAvKpmMv0UwtDSPHvkeQX69PjGir7+2VQoSmXKocj94Wq2DLf9DHeZCVZgjMkP29VkcFukuaKWWGaVjNXNYoTOChnarH5tw1Uj0IsNdLVR1uGJBKr1XN6xQ4h9bQVDEl7quKzgtaFxpE+Cc10XUvl7fRjk+BQgxFJw/eP6y18fna0n/JDzH60tL/6pbo4umzocz/34IIP1DEDbNl8WSRHxNPNhfUaj3OHgqSsxocBkvmya2EH3IEGxC5IKSuQWW5I1+/An61HYnYeF6GVLqoLb0ZnK/72Ei9XHTeOq3mZB5MmI2RsEsL1Bodff1t9PVIcS/HJgcg2/80NCNAgHI1n/2EM+; intercom-session-g2ytx5gg=M3hTRVR6NDczYXpaeXZNZUszaVVlVGtQV3lrMjhoY044MW0wTkwrdTR5K09XeHJSTFBkNHA4RVYwTS8rM3VldnU2aEtrVmNPS2ZKWG9FZjlMT25WbU5RaEJpMWlRbTh4ZjRBUHA3eWgxUDJRN0RLV0FwVWJaRVhVU2lvK05TR0I2dEtkMXh4Z2tiK0lDRktGZDIyb1VETmI5eEN2dnRhd2JNWjF3TzY4MGluM1RmTE1QSXE5VG5ERjFxL0VKb2xjZkRYU1VJY1ZoRGlRWFh1ei9XVE4rNEFNb1Vmb3BqdTM0MVJKbko4OHBDdz0tLUU1aFVZSGhJd3ozajZxOGZKTUlzZHc9PQ==--88817c21d7302708c481664d01af4f6587adf706",
         };
+        const crearUrl = () => {
+    if (fullUrl.includes("fansly.com/post")) {
+        return `https://apiv3.fansly.com/api/v1/post?ids=${ppID}&ngsw-bypass=true`;
+    }
+
+    return `https://apiv3.fansly.com/api/v1/mediaoffers/location?locationId=${locationid}&locationType=1002&accountId=${userid}&mediaType=&before=&after=${after}&limit=${CantId}&offset=0&ngsw-bypass=true`;
+};
     
         while (keepGoing) {
+          url = crearUrl();
         // Verificar condiciones de corte
         if (allTodos.size >= MAX_IDS) {
             console.log(`⏹️ Límite de ${MAX_IDS} IDs alcanzado`);
@@ -705,6 +746,7 @@
         }
     
         const data = await res.json();
+        //console.log(data);
         
         
         const idConLos = data?.response?.aggregationData || [];
@@ -738,50 +780,90 @@
     break;
 }
         if (posts.length > 1){
-          console.log(data);
+          //console.log(data);
             // Paso 1: recorrer posts → obtener contentId + content
             for (const post of posts ?? []) {
-                id = post?.id;
-                for (const att of post.attachments ?? []) {
-                // if (fullUrl.includes("fansly.com/post")) {
-                //     contentId = obtenerNombre(fullUrl);
-                //     console.log(contentId);
-                // } else {
-                //     contentId = att.contentId;
-                // }
-                contentId = att.contentId;
-                content = post.content;
-                console.log(contentId);
-                
-                if (!contentId) continue;
-            
-                // Paso 2: buscar en accountMedia por id == contentId
-                const mediaItem = (medias ?? [])
-                    .find(m => m.id === contentId);   
-                    console.log(mediaItem);             
-                
-            
-                mediaUrl = mediaItem?.preview?.locations?.[0]?.location || null;
-                miniaturas = mediaItem?.preview?.variants?.[0]?.locations?.[0]?.location || null;
-                
-                // if (mediaUrl.includes(filtro)) {
-                //     console.log(mediaUrl);
-                // }
-                before = allTodos.size;
-                allTodos.set(contentId, { id, contentId, content, mediaUrl, miniaturas });
-                contador++;
-                //allTodos.set(id, {tuti});
-                //console.log(contador);
-                if (allTodos.size > before) pageCount++;        
-                }
-            }
+    const id = post?.id;
+    const content = post?.content;
+
+    for (const att of post.attachments ?? []) {
+        const contentId = att?.contentId;
+
+        if (!contentId) continue;
+
+        // Buscar el medio correspondiente
+        const mediaItem = (medias ?? []).find(
+            m => m.id === contentId
+        );
+
+        if (!mediaItem) continue;
+
+        // Obtener todas las ubicaciones del medio actual
+        const urls = [
+            ...(mediaItem.media?.locations ?? []),
+            ...(mediaItem.preview?.locations ?? [])
+        ];
+
+        // Buscar URLs MP4
+        const urlsMP4 = urls
+            .filter(l => l.location?.toLowerCase().includes(".mp4"))
+            .map(l => l.location);
+
+        const existeMP4 = urlsMP4.length > 0;
+
+        // Buscar URL principal
+        const mediaUrl =
+            mediaItem?.preview?.locations?.[0]?.location ||
+            mediaItem?.media?.locations?.[0]?.location ||
+            null;
+
+        // Buscar miniatura
+        const miniaturas =
+            mediaItem?.preview?.variants?.[0]?.locations?.[0]?.location ||
+            null;
+
+        // Buscar miniatura alternativa
+        const miniaturas2 = mediaItem?.previewId
+            ? mediaItem?.preview?.variants?.[0]?.locations?.[0]?.location || null
+            : existeMP4
+                ? mediaItem?.media?.variants?.[0]?.locations?.[0]?.location || null
+                : null;
+
+        console.log({
+            id,
+            contentId,
+            mediaUrl,
+            urlsMP4,
+            existeMP4,
+            miniaturas,
+            miniaturas2
+        });
+
+        const before = allTodos.size;
+
+        allTodos.set(contentId, {
+            id,
+            contentId,
+            content,
+            mediaUrl,
+            miniaturas2,
+            urlsMP4
+        });
+
+        contador++;
+
+        if (allTodos.size > before) {
+            pageCount++;
+        }
+    }
+}
         } else {
             id = posts[0].id;
             content = posts[0].content;
             mediaUrl = medias.location;
-            miniaturas = imgsT.location;
+            miniaturas2 = imgsT.location;
             contentId = posts[0].attachments[0].contentId;
-            allTodos.set(contentId, { id, contentId, content, mediaUrl, miniaturas });
+            allTodos.set(contentId, { id, contentId, content, mediaUrl, miniaturas2 });
             //before = posts[0].id;            
         }
         
@@ -801,7 +883,9 @@
         const tuti = filtrarPorExtension(allTodos, filtro);
         //console.log(tuti);
         console.log("🎯 Todos obtenidos:", Array.from(allTodos.values()));
-        mostrarModal(tuti);
+        const todossss = tuti.length;//document.querySelectorAll("#mi-modal-extension > div > div.modal-content > table > tbody > tr");
+        console.log(todossss);
+        mostrarModal(tuti, todossss);
         //mostrarModal(allTodos);
     })();
 })();
