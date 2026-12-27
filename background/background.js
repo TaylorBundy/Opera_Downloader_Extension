@@ -425,3 +425,16 @@ chrome.commands.onCommand.addListener((command) => {
     }
   });
 });
+
+chrome.runtime.onMessage.addListener((msg, sender) => {
+    if (msg.action === "ejecutarPopup" && sender.tab?.id) {
+        chrome.scripting.executeScript({
+            target: { tabId: sender.tab.id },
+            files: [
+                "/twitter/popup.js"
+            ]
+        }).catch(error => {
+            console.error("Error ejecutando popup:", error);
+        });
+    }
+});
