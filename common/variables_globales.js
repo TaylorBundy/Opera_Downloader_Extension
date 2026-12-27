@@ -66,6 +66,7 @@ let inactivityTimer = null;
 let idDelBoton = null;
 let idPubli;
 let backgroundColor = null;
+let entryId;
 const INACTIVITY_TIME = 3000;
 const imagenes = {
   guardar: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud-arrow-down" viewBox="0 0 16 16" style="margin-right:5px">

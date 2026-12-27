@@ -1,32 +1,3 @@
-// Escuchar mensajes del popup para activar/desactivar en vivo
-// funciones.js (content script)
-// chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-//   if (msg.action === "iniciarCuentaRegresiva") {
-//     try {
-//       console.log("Iniciando cuenta regresiva con:", msg);
-//       const elemento = document.getElementById("contador"); // o el ID real donde se renderiza
-//       if (!elemento) {
-//         console.warn("No se encontró el elemento para la cuenta regresiva");
-//         return;
-//       }
-//       iniciarCuentaRegresiva(
-//         elemento,
-//         msg.msTotales,
-//         msg.mensaje,
-//         msg.mensaje2,
-//         msg.domain,
-//         () => {
-//           console.log("✅ Cuenta regresiva finalizada");
-//         }
-//       );
-//       sendResponse({ ok: true });
-//     } catch (e) {
-//       console.error("Error al iniciar cuenta regresiva:", e);
-//       sendResponse({ ok: false, error: e.message });
-//     }
-//   }
-// });
-
 function cuentaVeces(mensaje, contador) {
   //contador ++;
   console.log(`Funcion: ${mensaje} - Ejecutada: ${contador}`);
@@ -1642,10 +1613,16 @@ const obtieneTwitter = async (src, refer) => {
     });
     if (!response.ok) throw new Error(`Error ${response.status}`);
     const datoss = await response.json();
-    const variantes =
-      datoss.data.threaded_conversation_with_injections_v2.instructions[1]
-        .entries[0].content.itemContent.tweet_results.result.legacy
-        .extended_entities.media[0].video_info.variants;
+    console.log(datoss);
+    const entry = datoss.data.threaded_conversation_with_injections_v2
+    .instructions[1].entries.find(e => e.entryId === `tweet-${entryId}`);
+
+	const variantes = entry.content.itemContent.tweet_results.result.legacy
+	    .extended_entities.media[0].video_info.variants;
+    //const variantes =
+      //datoss.data.threaded_conversation_with_injections_v2.instructions[1]
+        //.entries[0].content.itemContent.tweet_results.result.legacy
+        //.extended_entities.media[0].video_info.variants;
     //console.log(variantes.at(-1).url);
     // console.log(
     //   datoss.data.threaded_conversation_with_injections_v2.instructions[1]
@@ -1661,6 +1638,7 @@ const obtieneTwitter = async (src, refer) => {
 };
 
 function crearBotonFlotantePorImagen(contenedor) {
+  //console.log(entryId);
   console.log(contenedor);
 
   contenedor.forEach((img, index) => {
@@ -1674,6 +1652,8 @@ function crearBotonFlotantePorImagen(contenedor) {
       selector = document.querySelector(
         `body > div.block.block-thumbs.js-thumbs > div:nth-child(${index + 1}) > div.thumb__inner > a`,
       )?.href;
+    //} else if (fullUrl.includes("x.com")) {
+      //entryId = location.href.match(/\/status\/(\d+)/)?.[1];
     } else if (
       fullUrl.includes(`=media`) &&
       !fullUrl.includes(`x.com/${userId}/media`)
@@ -1692,12 +1672,17 @@ function crearBotonFlotantePorImagen(contenedor) {
       //   ...document.querySelectorAll('li > div > div > div > a[href*="video"]'),
       // ].map((a) => a.href);
       // document.querySelectorAll('div[data-testid="User-Name"] > div > div > div:nth-child(3)')
+      //const urls = [
+        //...document.querySelectorAll(
+          //'div[data-testid="User-Name"] > div > div > div:nth-child(3) > a',
+        //),
+      //].map((a) => a.href);
       const urls = [
         ...document.querySelectorAll(
-          'div[data-testid="User-Name"] > div > div > div:nth-child(3) > a',
+          'li > div > a',
         ),
       ].map((a) => a.href);
-      //console.log(urls);
+      console.log(urls);
       idPubli = urls
         .map((url) => url.match(/\/status\/(\d+)/)?.[1])
         .filter(Boolean);
@@ -1726,23 +1711,29 @@ function crearBotonFlotantePorImagen(contenedor) {
       //const ellink = `https://el2.phncdn.com/pics/gifs/${partes[0]}/${partes[1]}/${partes[2]}/${nummmm}a.mp4`;
       const ellink = hihi.replace(".gif", ".mp4");
       selector = ellink;
-    } else if (
-      fullUrl.includes("pornhub.com/pornstar/") ||
-      fullUrl.includes("pornhub.com/model/")
-    ) {
+    //} else if (/pornhub\.com/.test(fullUrl)) {
+      
+    //} else if (
+      //fullUrl.includes("pornhub.com/pornstar/") ||
+      //fullUrl.includes("pornhub.com/model/") && !fullUrl.includes(`${userId}/videos`) && !fullUrl.includes(`${userId}/videos`)
+    //) {
       //console.log(index);
       //console.log(userId);
-      document.querySelector(
-        "#profileContent > div > section > div > div.profileVids.gifsOutterWrapperProfile > div.gifsWrapperProfile.clearfix",
-      );
-      const linkssss = document.querySelectorAll(
-        `#profileContent > div > section > div > div.profileVids.gifsOutterWrapperProfile > div.gifsWrapperProfile.clearfix > ul > li > a`,
-      );
-      let nummmm = linkssss[index]?.href.split("/")[4];
-      const str = "0" + nummmm;
-      const partes = str.match(/.{1,3}/g);
-      const ellink = `https://el.phncdn.com/pics/gifs/${partes[0]}/${partes[1]}/${partes[2]}/${nummmm}a.webm`;
-      selector = ellink;
+      //document.querySelector(
+        //"#profileContent > div > section > div > div.profileVids.gifsOutterWrapperProfile > div.gifsWrapperProfile.clearfix",
+      //);
+      //const linkssss = document.querySelectorAll(
+        //`#profileContent > div > section > div > div.profileVids.gifsOutterWrapperProfile > div.gifsWrapperProfile.clearfix > ul > li > a`,
+      //);
+      //let nummmm = linkssss[index]?.href.split("/")[4];
+      //const str = "0" + nummmm;
+      //const partes = str.match(/.{1,3}/g);
+      //const ellink = `https://el.phncdn.com/pics/gifs/${partes[0]}/${partes[1]}/${partes[2]}/${nummmm}a.webm`;
+      //selector = ellink;
+    } else if (fullUrl.includes(`pornhub.com/model/${userId}/videos`) || fullUrl.includes(`pornhub.com/pornstar/${userId}/videos`)) {
+      const casiTodos = document.querySelectorAll("#profileContent > div > section > div > div.profileVids > div > div.videoUList > ul > li > div > div > a");
+      const loslinkedines = casiTodos[index]?.href;
+      selector = loslinkedines;
     } else if (fullUrl.includes("redgifs.com/users")) {
       //const listaDo = document.querySelectorAll(todos);
       //const nummmm = listaDo[index]?;
@@ -1902,6 +1893,7 @@ function crearBotonFlotantePorImagen(contenedor) {
         // })();
         const tata = boton.dataset.url;
         const ids = tata.match(/\/status\/(\d+)/)?.[1];
+        entryId = ids;
         //alert(ids);
         (async () => {
           try {
@@ -2016,6 +2008,7 @@ function crearBotonFlotantePorImagen(contenedor) {
       ) {
         const tata = boton.dataset.url;
         const ids = tata.match(/\/status\/(\d+)/)?.[1];
+        entryId = ids;
         //console.log(ids);
         (async () => {
           try {
@@ -2168,6 +2161,12 @@ function crearBotonFlotantePorImagen(contenedor) {
           //const nombrew = urlImagen.match(/\/([^\/]+)\.mp4/i)?.[1];
           await descargarVideo(urlImagen, `${nombrew}.mp4`);
         })();
+      } else if (fullUrl.includes(`pornhub.com/model/${userId}/videos`) || fullUrl.includes(`pornhub.com/pornstar/${userId}/videos`)) {
+        const todosTitulos = document.querySelectorAll("#profileContent > div > section > div > div.profileVids > div > div.videoUList > ul > li > div > div > .vidTitleWrapper");
+        const ellNombre = todosTitulos[index].textContent.trim();
+        const ladireccion = boton.dataset.url;
+        navigator.clipboard.writeText(`${ladireccion}.-.${ellNombre}`);
+        window.open("https://downix.org", "_blank");
       } else {
         enlace = urlImagen;
         chrome.runtime.sendMessage({
@@ -2233,7 +2232,7 @@ function crearBotonFlotantePorImagen(contenedor) {
         '<img src="' +
         logo +
         '" style="width:20%;vertical-align:middle;opacity:0.8;margin:auto"> 📥 Descargar';
-    } else if (fullUrl.includes(`x.com/search`)) {
+    } else if (fullUrl.includes(`x.com/search`) || fullUrl.includes(`x.com/hashtag`)) {
       boton.style.right = "10px";
       boton.style.left = "unset";
       boton.style.bottom = "8px";

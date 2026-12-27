@@ -563,7 +563,7 @@ if (domain.includes("pornhub")) {
   }
 } else if (domain.includes("onlyfans")) {
   userId = fullUrl.split("/")[3];
-  tiempo = 7000;
+  tiempo = 2000;
 } else if (domain.includes("porn4fans") || domain.includes("viralxxxporn")) {
   tiempo = 1000;
   if (domain.includes("porn4fans")) {
@@ -972,6 +972,11 @@ async function BuscaContenedores() {
         }
         //crearBotonFlotantePorImagen(todos);
         return;
+      } else if (fullUrl.includes(`model/${userId}/videos`) ||
+        fullUrl.includes(`pornstar/${userId}/videos`)) {
+        const casiTodos = document.querySelectorAll("#profileContent > div > section > div > div.profileVids > div > div.videoUList > ul > li");
+        crearBotonFlotantePorImagen(casiTodos);
+        return;
       } else if (
         fullUrl.includes(`model/${userId}/gifs/video`) ||
         fullUrl.includes(`pornstar/${userId}/gifs/video`)
@@ -1040,10 +1045,11 @@ async function BuscaContenedores() {
         //crearNombreFlotante(padre, enlace);
         const conSrc2 = [
           ...document.querySelectorAll(
-            "#root > div > div.Wrapper > div > div.skyWrapper > div > div > div > div.previewFeed > div.GifPreview.GifPreview_isVideo > div.TapTracker > div > div.Player-Video video",
+            "#root > div > div.Wrapper > div > div.skyWrapper > div > div > div > div.previewFeed > div.GifPreview.GifPreview_isVideo > div.TapTracker > div > img",
           ),
         ].filter((img, index) => {
           const src = img.src;
+          const src2 = img?.getAttribute("src");
           console.log(src);
           if (src && src.trim() !== "" && !src.startsWith("data:")) {
             padre = img.parentElement;
@@ -1055,6 +1061,8 @@ async function BuscaContenedores() {
             idBoto = index;
             //crearBotonFlotante(padre, src);
             //crearNombreFlotante(padre, src);
+            crearBotonFlotante(padre, losLink);
+            crearNombreFlotante(padre, losLink);
           }
           return src && src.trim() !== "" && !src.startsWith("data:") && padre;
         }).length;
